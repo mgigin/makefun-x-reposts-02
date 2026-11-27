@@ -1,7 +1,7 @@
 // Entry program for makefun-x-reposts-02 (X Reposts 02).
 // Reads POSTS.json next to this file, validates every post URL, then prints
-// the file's contents unchanged on stdout: the list of X posts that quote or
-// reply to @makefunai pool posts, with the play code in their text.
+// each post URL on its own line: the X posts that quote or reply to
+// @makefunai pool posts, with the play code in their text.
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -41,5 +41,7 @@ if (new Set(posts).size !== posts.length) {
   process.exit(1);
 }
 
-// Print the post list exactly as stored, byte for byte, nothing else.
-process.stdout.write(raw);
+// Print one post URL per line, nothing else.
+for (const url of posts) {
+  console.log(url);
+}
